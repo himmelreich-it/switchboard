@@ -850,7 +850,8 @@ function runWorker(todoId: number, takeBodies: () => string[], open: { no: numbe
         meta: isClaude(agentId) ? {
           systemPrompt: { append: [contract, prompt].filter(Boolean).join("\n\n") },
           // Without snapshot off, a resumed session keeps the system prompt of its first turn (spike finding 4).
-          claudeCode: { options: { allowedTools: WORKER_TOOLS, extraArgs: { "system-prompt-snapshot": "off" } } },
+          // --chrome gives workers the Claude in Chrome browser tools; null passes it without a value.
+          claudeCode: { options: { allowedTools: WORKER_TOOLS, extraArgs: { "system-prompt-snapshot": "off", chrome: null } } },
         } : {},
         // The others get it through ACP's systemPrompt when they take it (Codex), else in front of the first prompt.
         systemPrompt: isClaude(agentId) ? undefined : [contract, prompt].filter(Boolean).join("\n\n"),

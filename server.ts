@@ -973,7 +973,7 @@ async function spawnTerm(x: Term) {
     writeFileSync(contract, terminalContract("claude", dir));
     // Run directly with its arguments, not through a shell, so the first message needs no quoting.
     // `--add-dir` and the other list flags take every argument after them, so `--` ends them before the first message.
-    cmd = [...claude, "--add-dir", dir, "--mcp-config", mcp, "--append-system-prompt-file", contract, "--allowedTools", WORKER_TOOLS.filter((n) => !n.endsWith("__suggest_follow_ups") && !n.endsWith("__set_effort")).join(","),
+    cmd = [...claude, "--chrome", "--add-dir", dir, "--mcp-config", mcp, "--append-system-prompt-file", contract, "--allowedTools", WORKER_TOOLS.filter((n) => !n.endsWith("__suggest_follow_ups") && !n.endsWith("__set_effort")).join(","),
       ...(x.message ? ["--", x.message] : [])];
   } else if (x.kind === "codex") {
     // Codex's own CLI, else the bundled one. The app tools and the contract go in as config overrides (-c): the server
